@@ -8,13 +8,13 @@
   :root {
     --black: #0A0A0A;
     --dark: #141414;
-    --dark-card: #1C1C1C;
+    --dark-card: rgba(24, 24, 24, 0.90);
     --white: #FFFFFF;
     --offwhite: #F8F8F8;
     --pink: #FF1E8E;
     --pink-hover: #E0157A;
-    --pink-soft: rgba(255, 30, 142, 0.12);
-    --border-dark: rgba(255, 255, 255, 0.12);
+    --pink-soft: rgba(255, 30, 142, 0.14);
+    --border-dark: rgba(255, 255, 255, 0.15);
     --border-light: rgba(10, 10, 10, 0.14);
     --red: #E11D48;
   }
@@ -23,7 +23,9 @@
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--black);
+    background:
+      linear-gradient(180deg, rgba(10, 10, 10, 0.72) 0%, rgba(10, 10, 10, 0.84) 50%, rgba(10, 10, 10, 0.93) 100%),
+      url('bg.jpg') center top / cover fixed no-repeat #0A0A0A;
     color: var(--white);
     min-height: 100vh;
     line-height: 1.5;
@@ -31,7 +33,9 @@
 
   /* ===== NAVIGATION ===== */
   header {
-    background: var(--black);
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-dark);
     position: sticky;
     top: 0;
@@ -74,7 +78,7 @@
     flex-wrap: wrap;
   }
   .nav-btn {
-    background: transparent;
+    background: rgba(20, 20, 20, 0.75);
     color: var(--white);
     border: 1px solid var(--border-dark);
     padding: 8px 13px;
@@ -100,7 +104,7 @@
   .hero {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 48px 18px 40px;
+    padding: 52px 18px 42px;
     text-align: center;
   }
   .hero-logo {
@@ -119,6 +123,7 @@
     letter-spacing: 0.25em;
     text-transform: uppercase;
     margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
   }
   .hero h1 {
     font-size: clamp(30px, 5vw, 48px);
@@ -126,13 +131,15 @@
     letter-spacing: -0.02em;
     line-height: 1.1;
     margin-bottom: 14px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
   }
   .hero h1 span { color: var(--pink); }
   .hero p {
     max-width: 580px;
     margin: 0 auto 30px;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.88);
     font-size: 15px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
   }
   .hero-actions {
     display: grid;
@@ -146,6 +153,8 @@
   }
   .action-card-btn {
     background: var(--dark-card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 2px solid var(--border-dark);
     border-radius: 14px;
     padding: 20px 16px;
@@ -153,6 +162,7 @@
     cursor: pointer;
     text-align: center;
     transition: all 0.18s;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   }
   .action-card-btn:hover {
     border-color: var(--pink);
@@ -167,7 +177,7 @@
   }
   .action-icon { font-size: 26px; margin-bottom: 8px; display: block; }
   .action-title { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; display: block; }
-  .action-sub { font-size: 12px; opacity: 0.8; margin-top: 4px; display: block; }
+  .action-sub { font-size: 12px; opacity: 0.9; margin-top: 4px; display: block; }
 
   /* ===== HOMEPAGE SECTIONS ===== */
   .section {
@@ -184,9 +194,10 @@
     font-size: 26px;
     font-weight: 900;
     letter-spacing: -0.01em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
   }
   .section-header p {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.78);
     font-size: 14px;
     margin-top: 4px;
   }
@@ -206,11 +217,12 @@
     border-radius: 16px;
     overflow: hidden;
     border: 2px solid var(--white);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
   }
   .img-slot {
     width: 100%;
     aspect-ratio: 4 / 3;
-    background: #1E1E1E;
+    background: #1A1A1A;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -224,7 +236,7 @@
     display: block;
   }
   .img-placeholder {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.65);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -254,10 +266,10 @@
   }
   .img-card-body p {
     font-size: 13px;
-    color: rgba(10, 10, 10, 0.7);
+    color: rgba(10, 10, 10, 0.75);
   }
 
-  /* Visual FAQ Gallery (3 to 5 Screenshots) */
+  /* Visual FAQ Gallery (5 Screenshots) */
   .faq-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -271,11 +283,14 @@
   }
   .faq-card {
     background: var(--dark-card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border-dark);
     border-radius: 14px;
     overflow: hidden;
     cursor: pointer;
     transition: border-color 0.15s;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
   }
   .faq-card:hover { border-color: var(--pink); }
   .faq-card .img-slot { aspect-ratio: 4 / 5; }
@@ -292,7 +307,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.9);
+    background: rgba(0, 0, 0, 0.92);
     z-index: 999;
     align-items: center;
     justify-content: center;
@@ -331,7 +346,7 @@
     border-radius: 18px;
     border-top: 6px solid var(--pink);
     padding: 28px 24px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
     min-height: 210px;
     display: flex;
     flex-direction: column;
@@ -388,7 +403,7 @@
   .rev-counter {
     font-size: 12px;
     font-weight: 800;
-    color: rgba(10, 10, 10, 0.6);
+    color: rgba(10, 10, 10, 0.65);
     min-width: 44px;
     text-align: center;
   }
@@ -403,40 +418,6 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 12px;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    background: none;
-    border: none;
-    cursor: pointer;
-    margin-bottom: 18px;
-  }
-  .back-link:hover { color: var(--pink); }
-  .tool-title {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  .tool-title h1 {
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-  }
-
-  .card {
-    background: var(--white);
-    color: var(--black);
-    border-radius: 18px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
-    overflow: hidden;
-  }
-  .banner {
-    background: var(--pink);
-    color: var(--white);
-    padding: 15px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .banner-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.9; font-weight: 700; }
