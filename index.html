@@ -3,21 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <title>Island Bound Cargo | Miami to Barbados Shipping</title>
 <style>
 :root{--black:#0A0A0A;--card:rgba(24,24,24,.92);--white:#fff;--pink:#FF1E8E;--pink-hover:#E0157A;--line:rgba(255,255,255,.15);--red:#E11D48}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(rgba(10,10,10,.75),rgba(10,10,10,.92)),url('bg.jpg') center top/cover fixed no-repeat #0A0A0A;color:var(--white);min-height:100vh;line-height:1.5}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0A0A0A;color:var(--white);min-height:100vh;line-height:1.5}
 header{background:rgba(10,10,10,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100}
 .wrap{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:var(--pink);font-weight:900;font-size:16px;letter-spacing:.04em}
-.brand img{height:42px;border-radius:6px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:var(--pink);font-family:"Poppins","Trebuchet MS",Verdana,sans-serif;font-weight:700;font-size:19px;letter-spacing:.01em}
+.brand img{height:48px;width:auto;border-radius:8px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 .nav-btn{background:#141414;color:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
 .nav-btn:hover,.nav-btn.active{background:var(--pink);border-color:var(--pink)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .view{display:none}.view.active{display:block}
 .hero{max-width:1100px;margin:0 auto;padding:48px 18px 40px;text-align:center}
+.welcome{max-width:760px;margin:0 auto 26px}.welcome img{width:100%;height:auto;border-radius:16px;display:block}.welcome h1{font-size:clamp(28px,5vw,44px)}
 .hero-logo{max-width:200px;width:100%;margin:0 auto 18px;display:block;border-radius:12px}
 .hero h1{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.1;margin-bottom:14px}
 .hero h1 span{color:var(--pink)}
@@ -78,21 +82,8 @@ nav{display:flex;gap:8px;flex-wrap:wrap}
 .timeline{list-style:none;margin-top:6px}
 .timeline li{padding:6px 0 6px 22px;position:relative;font-size:14px;color:rgba(10,10,10,.5)}
 .timeline li:before{content:"";position:absolute;left:0;top:12px;width:10px;height:10px;border-radius:50%;background:#ccc}
-.timeline li .sd{float:right;font-weight:400;font-size:12px;opacity:.7}
 .timeline li.done{color:var(--black);font-weight:700}
 .timeline li.done:before{background:var(--pink)}
-.faq-cards{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.faq-card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;cursor:zoom-in;color:#fff;text-align:center;font-size:12px}
-.faq-card:hover{border-color:var(--pink)}
-.faq-card img{width:100%;height:170px;object-fit:cover;object-position:top;border-radius:9px;display:block}
-.faq-card.missing img{display:none}.faq-card.missing:after{content:attr(data-alt) " (add image file)";display:block;padding:60px 6px;opacity:.7}
-#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:300;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
-#lightbox.show{display:flex}#lightbox img{max-width:100%;max-height:100%;border-radius:8px}
-.sale{display:none;background:var(--pink);color:#fff;font-weight:800;border-radius:9px;padding:10px 12px;font-size:14px;margin-bottom:14px;text-align:center}.sale.show{display:block}
-.field input[type=file]{padding:9px;font-size:14px}
-.hint{font-size:12px;color:rgba(255,255,255,.65);margin-top:4px}
-.linkbtn{background:none;border:0;color:rgba(255,255,255,.6);font-size:12px;cursor:pointer;margin-top:8px;text-decoration:underline}
-.linkbtn:hover{color:var(--pink)}
 footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font-size:13px;color:rgba(255,255,255,.7)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -102,13 +93,13 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font
 <header>
   <div class="wrap">
     <button class="brand" onclick="show('home')" aria-label="Island Bound Cargo home">
-      <img src="IBC_LOGO_.jpg" alt="" onerror="this.style.display='none'">
-      <span>ISLAND BOUND CARGO</span>
+      <img src="logo.jpg" alt="" onerror="this.style.display='none'">
+      <span>Island Bound Cargo</span>
     </button>
     <nav>
-      <button class="nav-btn" data-nav="calc" onclick="show('calc')">Freight Calculator</button>
-      <button class="nav-btn" data-nav="order" onclick="show('order')">Click to Order</button>
-      <button class="nav-btn" data-nav="track" onclick="show('track')">Track My Order</button>
+      <button class="nav-btn" data-nav="calc" onclick="show('calc')">Estimate</button>
+      <button class="nav-btn" data-nav="order" onclick="show('order')">Order</button>
+      <button class="nav-btn" data-nav="track" onclick="show('track')">Track</button>
     </nav>
   </div>
 </header>
@@ -116,34 +107,33 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font
 <!-- HOME -->
 <main id="view-home" class="view active">
   <section class="hero">
-    <img class="hero-logo" src="IBC_LOGO_.jpg" alt="Island Bound Cargo logo" onerror="this.style.display='none'">
-    <h1>Miami to Barbados, <span>made simple.</span></h1>
-    <p>We buy and ship your packages from the U.S. to Barbados. Get a price, place your order, and follow it all the way home.</p>
-    <div class="actions">
-      <button class="action primary" onclick="show('calc')"><b>Freight calculator</b><small>See your shipping cost</small></button>
-      <button class="action" onclick="show('order')"><b>Click to order</b><small>Send us your request</small></button>
-      <button class="action" onclick="show('track')"><b>Track my order</b><small>Check your status</small></button>
+    <div class="welcome"><img src="bg.jpg" alt="Welcome to Island Bound Cargo" onerror="this.parentNode.innerHTML='<h1>Welcome to Island Bound Cargo</h1>'"></div>
+        <div class="actions">
+      <button class="action primary" onclick="show('calc')"><b>Get an estimate</b><small>See your shipping cost</small></button>
+      <button class="action" onclick="show('order')"><b>Place an order</b><small>Send us your request</small></button>
+      <button class="action" onclick="show('track')"><b>Track a package</b><small>Check your status</small></button>
     </div>
   </section>
 
   <section class="section">
     <h2>How it works</h2>
-    <p class="sub">Three simple steps, from checkout to your door.</p>
+    <p class="sub">Three steps from checkout to your door.</p>
     <div class="grid three">
-      <div class="step"><span class="n">1</span><h3>Tell us what you need</h3><p>Send us your item links or shipment details, and we'll confirm your price.</p></div>
-      <div class="step"><span class="n">2</span><h3>We buy and ship</h3><p>We purchase your items, consolidate them in Miami, and ship them to Barbados.</p></div>
-      <div class="step"><span class="n">3</span><h3>You collect</h3><p>We'll notify you when your package arrives and is ready for pickup or delivery.</p></div>
+      <div class="step"><span class="n">1</span><h3>Tell us what you need</h3><p>Send us the item links or your shipment details and we confirm your price.</p></div>
+      <div class="step"><span class="n">2</span><h3>We buy and ship</h3><p>We purchase your items, gather them in Miami, and ship them to Barbados.</p></div>
+      <div class="step"><span class="n">3</span><h3>You collect</h3><p>We notify you when your package arrives and is ready for pickup or delivery.</p></div>
     </div>
   </section>
 
-  <section class="section" id="faqSection">
+  <section class="section">
     <h2>Common questions</h2>
+    <p class="sub">Edit these in the FAQS list near the bottom of this file.</p>
     <div class="grid two" id="faqList"></div>
-    <div class="faq-cards" id="faqCards"></div>
   </section>
 
-  <section class="section" id="reviewSection">
+  <section class="section">
     <h2>What customers say</h2>
+    <p class="sub">Replace the sample reviews with real ones in the REVIEWS list.</p>
     <div class="review" id="reviewBox" aria-live="polite">
       <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
       <p id="revText"></p>
@@ -164,12 +154,14 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font
   <div class="tool">
     <button class="back" onclick="show('home')">&larr; Back</button>
     <div class="panel">
-      <h2>Freight calculator</h2>
-      <p class="lead">Air freight, Miami to Barbados. Enter your package details for a quick price.</p>
-      <div class="sale" id="saleBanner"></div>
+      <h2>Shipping estimate</h2>
+      <p class="lead">Miami to Barbados. Enter your package details for a quick price.</p>
       <div class="row">
         <div class="field"><label for="cWeight">Weight (lbs)</label><input id="cWeight" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 12"></div>
         <div class="field"><label for="cValue">Item value (USD)</label><input id="cValue" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 150"></div>
+      </div>
+      <div class="field"><label for="cSpeed">Service</label>
+        <select id="cSpeed"><option value="standard">Standard (sea)</option><option value="express">Express (air)</option></select>
       </div>
       <button class="btn" onclick="calcEstimate()">Calculate</button>
       <div class="err" id="cErr" role="alert"></div>
@@ -183,7 +175,7 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font
   <div class="tool">
     <button class="back" onclick="show('home')">&larr; Back</button>
     <div class="panel">
-      <h2>Click to order</h2>
+      <h2>Place an order</h2>
       <p class="lead">Fill this in and we will receive your request by email.</p>
       <div class="field"><label for="oName">Full name</label><input id="oName" autocomplete="name"></div>
       <div class="row">
@@ -191,9 +183,6 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font
         <div class="field"><label for="oEmail">Email</label><input id="oEmail" type="email" autocomplete="email"></div>
       </div>
       <div class="field"><label for="oItems">Items or links</label><textarea id="oItems" placeholder="Paste product links, sizes, colors, quantities"></textarea></div>
-      <div class="field"><label for="oAddress">Barbados address</label><textarea id="oAddress" autocomplete="street-address" placeholder="Required for delivery"></textarea></div>
-      <div class="field"><label for="oMerchantTrack">Merchant tracking number (if you have one)</label><input id="oMerchantTrack" placeholder="From the store or seller"></div>
-      <div class="field"><label for="oReceipt">Receipt or invoice photo (optional)</label><input id="oReceipt" type="file" accept="image/*,application/pdf"><div class="hint">Photo or PDF, up to 5 MB.</div></div>
       <div class="field"><label for="oDelivery">Delivery</label>
         <select id="oDelivery"><option>I will pick up</option><option>Deliver to my address</option></select>
       </div>
@@ -210,49 +199,18 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font
   <div class="tool">
     <button class="back" onclick="show('home')">&larr; Back</button>
     <div class="panel">
-      <h2>Track my order</h2>
+      <h2>Track a package</h2>
       <p class="lead">Enter your tracking number.</p>
       <div class="field"><label for="tNum">Tracking number</label><input id="tNum" placeholder="e.g. IBC1001" autocapitalize="characters"></div>
-      <button class="btn" onclick="trackPkg()">Track</button>
+      <button class="btn" id="tBtn" onclick="trackPkg()">Track</button>
       <div class="err" id="tErr" role="alert"></div>
       <div class="result" id="tResult"></div>
     </div>
   </div>
 </main>
 
-<!-- ADMIN -->
-<main id="view-admin" class="view">
-  <div class="tool">
-    <button class="back" onclick="show('home')">&larr; Back</button>
-    <div class="panel" id="adminLogin">
-      <h2>Staff login</h2>
-      <p class="lead">Enter the staff password to update packages.</p>
-      <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="off"></div>
-      <div class="err" id="aLoginErr" role="alert"></div>
-      <button class="btn" onclick="adminLogin()">Log in</button>
-    </div>
-    <div class="panel" id="adminPanel" style="display:none">
-      <h2>Update a package</h2>
-      <p class="lead">Adds the package if it is new, or updates its stage if it already exists.</p>
-      <div class="field"><label for="aNum">Tracking number</label><input id="aNum" placeholder="e.g. IBC1001" autocapitalize="characters"></div>
-      <div class="field"><label for="aName">Customer name (optional)</label><input id="aName"></div>
-      <div class="field"><label for="aPhone">Customer phone (optional)</label><input id="aPhone" type="tel"></div>
-      <div class="field"><label for="aItem">Item description (optional)</label><input id="aItem" placeholder="e.g. 2 boxes, clothing"></div>
-      <div class="field"><label for="aStage">Shipping stage</label><select id="aStage"></select></div>
-      <div class="field"><label for="aNote">Note (optional)</label><input id="aNote" placeholder="e.g. Held for duty payment"></div>
-      <div class="err" id="aErr" role="alert"></div>
-      <div class="ok" id="aOk" role="status"></div>
-      <button class="btn" id="aSave" onclick="adminSave()">Save package</button>
-      <button class="linkbtn" onclick="adminLogout()">Log out</button>
-    </div>
-  </div>
-</main>
-
-<div id="lightbox" onclick="closeZoom()" role="dialog" aria-label="Enlarged image"><img id="lightImg" alt=""></div>
-
 <footer>
   <div>&copy; <span id="yr"></span> Island Bound Cargo. Miami to Barbados.</div>
-  <button class="linkbtn" onclick="show('admin')">Staff</button>
 </footer>
 
 <script>
@@ -262,68 +220,21 @@ footer{border-top:1px solid var(--line);text-align:center;padding:26px 18px;font
    unique form ID FormSubmit gives you after activation. */
 var FORMSUBMIT_TARGET = "islandboundcargo@outlook.com";
 
-/* Google Sheet connector (SheetDB). Leave empty to skip the sheet.
-   Row 1 of your sheet must have these headers exactly:
-   Time, Name, Phone, Email, Delivery, Items, Notes */
+/* Package tracking sheet (SheetDB). The Track page looks packages up here.
+   Anyone who views the page source can read this sheet, so keep customer
+   names and phone numbers OUT of it. */
 var SHEET_URL = "https://sheetdb.io/api/v1/2w9v4gucma20n";
 
-/* ---------- PRICING (change these numbers any time) ----------
-   RATE_PER_LB     = normal price per pound, in BDS dollars
-   PROCESSING_FEE  = flat fee added to every shipment, in BDS dollars
-   INSURANCE_PCT   = share of item value added as insurance (0 = off, 0.02 = 2%)
-   SALE            = to run a sale, set active to true and put the sale
-                     price in ratePerLb. Set active back to false to end it.
-   To raise prices permanently, just change RATE_PER_LB. */
-var CURRENCY_LABEL = "BDS";
-var RATE_PER_LB = 10.00;
-var PROCESSING_FEE = 10.00;
-var INSURANCE_PCT = 0;
-var SALE = { active: false, ratePerLb: 8.00, label: "Sale on now: $8.00 BDS per lb!" };
+/* Shipping rates (placeholder numbers. Replace with your real prices). */
+var RATES = {
+  standard: { perLb: 2.50, minimum: 15 },
+  express:  { perLb: 4.50, minimum: 25 }
+};
+var HANDLING_FEE = 5;        /* flat fee added to every shipment */
+var INSURANCE_PCT = 0.02;    /* 2% of item value */
 
-/* ---------- STAFF PORTAL ----------
-   Open it with the small "Staff" link in the footer. */
-var ADMIN_PASSWORD = "ibc2026";
-
-/* ---------- PACKAGE TRACKING (Google Sheet "IBC Tracking" via SheetDB) ----------
-   Tracking reads the FIRST tab of your sheet. Its row 1 headings are:
-   TrackingNumber, CustomerName, CustomerPhone, itemDescription,
-   CurrentStage, StageDate, stageNote, History
-   Staff update packages from the Staff portal; customers look them up on
-   the Track My Order page. If your tracking data lives on a differently
-   named tab, put that tab name in TRACK_SHEET (leave "" for the first tab).
-   Stages run in this order (edit the names freely). */
-var TRACK_SHEET = "";
-
-/* ---------- ORDER LOG (optional) ----------
-   New orders are also added to a tab with this name, if it exists, using
-   headings: Time, Name, Phone, Email, Address, MerchantTracking, Delivery, Items, Notes, Receipt
-   Orders always reach you by email through FormSubmit either way.
-   Set to "" to log orders on the first tab instead. */
-var ORDERS_SHEET = "Orders";
-
-var STAGES = [
-  "Received from Sender",
-  "Facility Processing",
-  "Export Customs Clearance",
-  "Departed Origin Country",
-  "Arrived Destination Country",
-  "Import Customs Clearance",
-  "Released by Customs",
-  "Distribution Processing",
-  "Ready for Pickup/Delivery",
-  "Delivered"
-];
-
-/* ---------- FAQ SCREENSHOT CARDS ----------
-   Save your 5 FAQ images next to index.html with these file names.
-   Customers tap a card to see it full screen. */
-var FAQ_IMAGES = [
-  { src: "faq1.jpg", alt: "FAQ 1" },
-  { src: "faq2.jpg", alt: "FAQ 2" },
-  { src: "faq3.jpg", alt: "FAQ 3" },
-  { src: "faq4.jpg", alt: "FAQ 4" },
-  { src: "faq5.jpg", alt: "FAQ 5" }
-];
+/* Tracking stages, in order. The CurrentStage cell in your sheet should match one of these. */
+var STEPS = ["Order received", "Purchased", "Arrived in Miami", "Shipped", "Arrived in Barbados", "Ready for pickup"];
 
 /* Frequently asked questions. */
 var FAQS = [
@@ -342,7 +253,7 @@ var REVIEWS = [
 /* ========================================================================== */
 
 function $(id){ return document.getElementById(id); }
-function money(n){ return "$" + n.toFixed(2) + " " + CURRENCY_LABEL; }
+function money(n){ return "$" + n.toFixed(2); }
 function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
 
 function show(name){
@@ -359,119 +270,74 @@ function show(name){
   var html = "";
   for (var i=0;i<FAQS.length;i++) html += '<div class="faq"><h3>'+esc(FAQS[i].q)+'</h3><p>'+esc(FAQS[i].a)+'</p></div>';
   $("faqList").innerHTML = html;
-  var cards = "";
-  for (var k=0;k<FAQ_IMAGES.length;k++) cards += '<button class="faq-card" data-alt="'+esc(FAQ_IMAGES[k].alt)+'" onclick="zoomFaq('+k+')"><img src="'+esc(FAQ_IMAGES[k].src)+'" alt="'+esc(FAQ_IMAGES[k].alt)+'" onerror="this.parentNode.classList.add(\'missing\')"></button>';
-  $("faqCards").innerHTML = cards;
-  if (!FAQS.length && !FAQ_IMAGES.length) $("faqSection").style.display = "none";
 })();
 
 /* Reviews */
 var rIdx = 0;
 function drawReview(){
-  if (!REVIEWS.length){ $("reviewSection").style.display = "none"; return; }
   var r = REVIEWS[rIdx];
   $("revText").textContent = "\u201C" + r.text + "\u201D";
   $("revName").textContent = r.name;
   $("revCount").textContent = (rIdx+1) + " / " + REVIEWS.length;
 }
-function stepReview(d){ if (!REVIEWS.length) return; rIdx = (rIdx + d + REVIEWS.length) % REVIEWS.length; drawReview(); }
+function stepReview(d){ rIdx = (rIdx + d + REVIEWS.length) % REVIEWS.length; drawReview(); }
 drawReview();
 
-/* FAQ zoom */
-function zoomFaq(i){ $("lightImg").src = FAQ_IMAGES[i].src; $("lightImg").alt = FAQ_IMAGES[i].alt; $("lightbox").classList.add("show"); }
-function closeZoom(){ $("lightbox").classList.remove("show"); }
-document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeZoom(); });
-
-/* Sale banner + current rate */
-function currentRate(){ return (SALE.active && SALE.ratePerLb > 0) ? SALE.ratePerLb : RATE_PER_LB; }
-if (SALE.active){ $("saleBanner").textContent = SALE.label; $("saleBanner").classList.add("show"); }
-
-/* Freight calculator (air freight only) */
+/* Estimate */
 function calcEstimate(){
   var w = parseFloat($("cWeight").value), v = parseFloat($("cValue").value) || 0;
   var err = $("cErr"), box = $("cResult");
   err.classList.remove("show"); box.classList.remove("show");
   if (!(w > 0)) { err.textContent = "Enter the package weight in pounds."; err.classList.add("show"); return; }
   if (v < 0) { err.textContent = "Item value cannot be negative."; err.classList.add("show"); return; }
-  var rate = currentRate();
-  var ship = w * rate;
+  var r = RATES[$("cSpeed").value];
+  var ship = Math.max(w * r.perLb, r.minimum);
   var ins = v * INSURANCE_PCT;
-  var total = ship + PROCESSING_FEE + ins;
+  var total = ship + HANDLING_FEE + ins;
   box.innerHTML = '<div>Estimated total</div><div class="total">'+money(total)+'</div>' +
-    '<table><tr><td>Air freight ('+w+' lbs at '+money(rate)+'/lb)</td><td>'+money(ship)+'</td></tr>' +
-    '<tr><td>Processing fee</td><td>'+money(PROCESSING_FEE)+'</td></tr>' +
-    (INSURANCE_PCT > 0 ? '<tr><td>Insurance</td><td>'+money(ins)+'</td></tr>' : '') + '</table>' +
+    '<table><tr><td>Shipping ('+w+' lbs)</td><td>'+money(ship)+'</td></tr>' +
+    '<tr><td>Handling</td><td>'+money(HANDLING_FEE)+'</td></tr>' +
+    '<tr><td>Insurance</td><td>'+money(ins)+'</td></tr></table>' +
     '<p class="note">This is an estimate. Duty, VAT and delivery are not included. Final price is confirmed by us.</p>';
   box.classList.add("show");
 }
 
-/* Order submit: FormSubmit email (with receipt attachment), plus Google Sheet if SHEET_URL is set */
+/* Order submit: sends the order to your email through FormSubmit */
 function submitOrder(){
   var data = {
     name: $("oName").value.trim(),
     phone: $("oPhone").value.trim(),
     email: $("oEmail").value.trim(),
-    address: $("oAddress").value.trim(),
-    merchantTrack: $("oMerchantTrack").value.trim(),
     delivery: $("oDelivery").value,
     items: $("oItems").value.trim(),
     notes: $("oNotes").value.trim()
   };
-  var file = $("oReceipt").files[0];
   var err = $("oErr"), ok = $("oOk"), btn = $("oSubmit");
   err.classList.remove("show"); ok.classList.remove("show");
   if (!data.name || !data.phone || !data.items){
     err.textContent = "Enter your name, phone number and the items you want.";
     err.classList.add("show"); return;
   }
-  if (data.delivery !== "I will pick up" && !data.address){
-    err.textContent = "Enter your Barbados address for delivery.";
-    err.classList.add("show"); return;
-  }
-  if (file && file.size > 5*1024*1024){
-    err.textContent = "The receipt file is too large. Please use one under 5 MB.";
-    err.classList.add("show"); return;
-  }
   btn.disabled = true; btn.textContent = "Sending...";
 
-  var fd = new FormData();
-  fd.append("name", data.name);
-  fd.append("phone", data.phone);
-  fd.append("email", data.email || "not provided");
-  fd.append("barbados_address", data.address || "not provided");
-  fd.append("merchant_tracking_number", data.merchantTrack || "not provided");
-  fd.append("delivery", data.delivery);
-  fd.append("items", data.items);
-  fd.append("notes", data.notes || "none");
-  fd.append("_subject", "New order request from " + data.name);
-  fd.append("_captcha", "false");
-  fd.append("_template", "table");
-  if (data.email) fd.append("_replyto", data.email);
-  if (file) fd.append("attachment", file);
-
-  if (SHEET_URL){
-    var row = {
-      Time: new Date().toLocaleString(),
-      Name: data.name, Phone: data.phone, Email: data.email,
-      Address: data.address, MerchantTracking: data.merchantTrack,
-      Delivery: data.delivery, Items: data.items, Notes: data.notes,
-      Receipt: file ? file.name : ""
-    };
-    fetch(SHEET_URL.replace(/\/+$/,"") + (ORDERS_SHEET ? "?sheet=" + encodeURIComponent(ORDERS_SHEET) : ""), { method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ data: [row] }) }).catch(function(){});
-  }
+  var payload = {
+    name: data.name, phone: data.phone, email: data.email || "not provided",
+    delivery: data.delivery, items: data.items, notes: data.notes || "none",
+    _subject: "New order request from " + data.name,
+    _captcha: "false", _template: "table"
+  };
+  if (data.email) payload._replyto = data.email;
 
   fetch("https://formsubmit.co/ajax/" + FORMSUBMIT_TARGET, {
     method: "POST",
-    headers: { "Accept": "application/json" },
-    body: fd
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
   }).then(function(r){ return r.json(); }).then(function(res){
     btn.disabled = false; btn.textContent = "Submit order";
     if (res && (res.success === "true" || res.success === true)){
       ok.textContent = "Thank you, " + data.name + ". We received your order request and will contact you soon.";
       ok.classList.add("show");
-      var ids = ["oName","oPhone","oEmail","oAddress","oMerchantTrack","oItems","oNotes","oReceipt"];
+      var ids = ["oName","oPhone","oEmail","oItems","oNotes"];
       for (var i=0;i<ids.length;i++) $(ids[i]).value = "";
     } else {
       throw new Error("failed");
@@ -483,87 +349,42 @@ function submitOrder(){
   });
 }
 
-/* Track My Order: reads the tracking sheet */
-function sheetUrl(path){
-  var u = SHEET_URL.replace(/\/+$/,"") + path;
-  if (TRACK_SHEET) u += (path.indexOf("?")>-1 ? "&" : "?") + "sheet=" + encodeURIComponent(TRACK_SHEET);
-  return u;
-}
-function todayStr(){ return new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
-function parseHist(h){ try { var o = JSON.parse(h); return (o && typeof o === "object") ? o : {}; } catch(e){ return {}; } }
-
+/* Track: looks the package up in the Google Sheet through SheetDB */
 function trackPkg(){
-  var num = $("tNum").value.trim().toUpperCase();
-  var err=$("tErr"), box=$("tResult");
+  var num = $("tNum").value.trim();
+  var err = $("tErr"), box = $("tResult"), btn = $("tBtn");
   err.classList.remove("show"); box.classList.remove("show");
-  if (!num){ err.textContent="Enter a tracking number."; err.classList.add("show"); return; }
-  if (!SHEET_URL){ err.textContent="Tracking is not available right now. Please contact us."; err.classList.add("show"); return; }
-  fetch(sheetUrl("/search?casesensitive=false&TrackingNumber=" + encodeURIComponent(num)), { headers: { "Accept": "application/json" } })
+  if (!/^[A-Za-z0-9-]{3,30}$/.test(num)){
+    err.textContent = "Enter a valid tracking number (letters, numbers and dashes only).";
+    err.classList.add("show"); return;
+  }
+  btn.disabled = true; btn.textContent = "Searching...";
+  fetch(SHEET_URL + "/search?casesensitive=false&TrackingNumber=" + encodeURIComponent(num), { headers: { "Accept": "application/json" } })
   .then(function(r){ return r.json(); })
   .then(function(rows){
-    if (!rows || !rows.length){ err.textContent="We could not find that tracking number. Check it and try again, or contact us."; err.classList.add("show"); return; }
-    var p = rows[rows.length-1];
-    var cur = STAGES.indexOf(String(p.CurrentStage||"").trim());
-    var hist = parseHist(p.History);
-    var info = [];
-    if (p.itemDescription) info.push(esc(p.itemDescription));
-    if (p.stageNote) info.push(esc(p.stageNote));
-    var html = '<b>'+esc(num)+'</b><div class="note" style="margin:2px 0 8px">'+info.join(' &middot; ')+'</div><ul class="timeline">';
-    for (var i=0;i<STAGES.length;i++){
-      var d = hist[STAGES[i]] || (i===cur ? p.StageDate : "");
-      html += '<li class="'+(i<=cur?'done':'')+'">'+esc(STAGES[i])+(d && i<=cur ? '<span class="sd">'+esc(d)+'</span>' : '')+'</li>';
+    btn.disabled = false; btn.textContent = "Track";
+    if (!Array.isArray(rows)) throw new Error("bad response");
+    if (!rows.length){
+      err.textContent = "We could not find that tracking number. Check it and try again, or contact us.";
+      err.classList.add("show"); return;
     }
-    box.innerHTML = html + '</ul>';
-    box.classList.add("show");
-  }).catch(function(){
-    err.textContent="We could not check that right now. Please try again in a moment."; err.classList.add("show");
-  });
-}
-
-/* Staff portal */
-(function(){
-  var h = ""; for (var i=0;i<STAGES.length;i++) h += '<option>'+esc(STAGES[i])+'</option>';
-  $("aStage").innerHTML = h;
-})();
-function adminLogin(){
-  var e = $("aLoginErr"); e.classList.remove("show");
-  if ($("aPass").value === ADMIN_PASSWORD){
-    $("adminLogin").style.display = "none"; $("adminPanel").style.display = "block"; $("aPass").value = "";
-  } else { e.textContent = "Wrong password."; e.classList.add("show"); }
-}
-function adminLogout(){ $("adminPanel").style.display = "none"; $("adminLogin").style.display = "block"; show("home"); }
-function adminSave(){
-  var num = $("aNum").value.trim().toUpperCase();
-  var err = $("aErr"), ok = $("aOk"), btn = $("aSave");
-  err.classList.remove("show"); ok.classList.remove("show");
-  if (!num){ err.textContent = "Enter a tracking number."; err.classList.add("show"); return; }
-  if (!SHEET_URL){ err.textContent = "No Google Sheet is connected (SHEET_URL is empty)."; err.classList.add("show"); return; }
-  var stage = $("aStage").value, today = todayStr();
-  var rec = { TrackingNumber: num, CustomerName: $("aName").value.trim(), CustomerPhone: $("aPhone").value.trim(),
-              itemDescription: $("aItem").value.trim(), CurrentStage: stage, StageDate: today, stageNote: $("aNote").value.trim() };
-  btn.disabled = true; btn.textContent = "Saving...";
-  var headers = { "Content-Type": "application/json", "Accept": "application/json" };
-  fetch(sheetUrl("/search?casesensitive=false&TrackingNumber=" + encodeURIComponent(num)), { headers: { "Accept": "application/json" } })
-  .then(function(r){ return r.json(); })
-  .then(function(rows){
-    if (rows && rows.length){
-      var hist = parseHist(rows[0].History); hist[stage] = today; rec.History = JSON.stringify(hist);
-      var keys = ["CustomerName","CustomerPhone","itemDescription","stageNote"];
-      for (var i=0;i<keys.length;i++) if (!rec[keys[i]]) delete rec[keys[i]];
-      return fetch(sheetUrl("/TrackingNumber/" + encodeURIComponent(rows[0].TrackingNumber)), { method: "PATCH", headers: headers, body: JSON.stringify({ data: rec }) });
+    var p = rows[0], stage = String(p.CurrentStage || "").trim(), idx = -1;
+    for (var i = 0; i < STEPS.length; i++) if (STEPS[i].toLowerCase() === stage.toLowerCase()) idx = i;
+    var html = '<b>' + esc(num.toUpperCase()) + '</b>';
+    if (p.itemDescription) html += '<div class="note" style="margin:2px 0 8px">' + esc(p.itemDescription) + '</div>';
+    html += '<div style="margin:8px 0"><b>Current status:</b> ' + esc(stage || "Pending") + (p.StageDate ? ' <span class="note">(' + esc(p.StageDate) + ')</span>' : '') + '</div>';
+    if (p.stageNote) html += '<div style="font-size:14px;margin-bottom:8px">' + esc(p.stageNote) + '</div>';
+    if (idx >= 0){
+      html += '<ul class="timeline">';
+      for (var j = 0; j < STEPS.length; j++) html += '<li class="' + (j <= idx ? 'done' : '') + '">' + esc(STEPS[j]) + '</li>';
+      html += '</ul>';
     }
-    var h = {}; h[stage] = today; rec.History = JSON.stringify(h);
-    return fetch(sheetUrl(""), { method: "POST", headers: headers, body: JSON.stringify({ data: [rec] }) });
-  })
-  .then(function(r){ if (!r.ok) throw new Error("failed"); return r.json(); })
-  .then(function(){
-    btn.disabled = false; btn.textContent = "Save package";
-    ok.textContent = num + " saved at stage: " + stage + ".";
-    ok.classList.add("show");
-    $("aNum").value = ""; $("aName").value = ""; $("aPhone").value = ""; $("aItem").value = ""; $("aNote").value = "";
+    if (p.History) html += '<div class="note" style="margin-top:10px;white-space:pre-line">' + esc(p.History) + '</div>';
+    box.innerHTML = html; box.classList.add("show");
   }).catch(function(){
-    btn.disabled = false; btn.textContent = "Save package";
-    err.textContent = "Could not save. Check your Google Sheet headings match the list in the code."; err.classList.add("show");
+    btn.disabled = false; btn.textContent = "Track";
+    err.textContent = "We could not check right now. Please try again in a moment.";
+    err.classList.add("show");
   });
 }
 
