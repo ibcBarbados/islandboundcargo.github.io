@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<title>Island Bound Cargo | Miami to Barbados Shipping</title>
+<style>
+:root{--pink:#FF1E8E;--pink-dark:#D6126F;--pink-soft:#FFF0F7;--ink:#0A0A0A;--muted:rgba(10,10,10,.68);--line:#E6E6E6;--canvas:#F4F4F5;--red:#E11D48;--teal:#14B8A6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink);min-height:100vh;line-height:1.5;overflow-x:hidden}
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid var(--pink);position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;color:var(--pink-dark);font-family:"Poppins","Trebuchet MS",Verdana,sans-serif;font-weight:700;font-size:19px;letter-spacing:.01em}
+.brand img{height:48px;width:auto;border-radius:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav-btn{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:9px 15px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;line-height:1.2;transition:transform .2s,box-shadow .2s,background .2s,color .2s,border-color .2s}
+.nav-btn:hover,.nav-btn.active{background:var(--pink);border-color:var(--pink);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px rgba(255,30,142,.3)}
+.nav-btn.contact{border-color:var(--pink);color:var(--pink-dark)}
+.nav-btn.contact:hover{color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.view{display:none}.view.active{display:block}
+/* photo canvases (blank until a photo is uploaded) */
+.canvas{position:relative;background:var(--canvas);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.canvas img{display:block;width:100%;height:100%;object-fit:cover}
+/* hero: mascot + photo, half the screen each */
+.hero{position:relative;background:#fff;padding:22px 18px 110px}
+.split{display:grid;gap:14px;max-width:1300px;margin:0 auto 30px}
+.split .canvas{aspect-ratio:1/1}
+.split .canvas.mascot,.split .canvas.poster{background:#050505;border-color:#050505}
+.split .canvas.mascot img,.split .canvas.poster img{object-fit:contain}
+@media(max-width:759px){.split .canvas.poster{aspect-ratio:1170/1544}.split .canvas.mascot{aspect-ratio:1100/1537}}
+@media(min-width:760px){.split{grid-template-columns:1fr 1fr}.split .canvas{aspect-ratio:auto;height:min(72vh,620px)}}
+.actions{position:relative;display:grid;gap:14px;max-width:720px;margin:0 auto}
+.actions:before{content:"";position:absolute;inset:-14px;background:var(--pink);filter:blur(38px);opacity:.14;border-radius:36px;z-index:0}
+@media(min-width:640px){.actions{grid-template-columns:repeat(3,1fr)}}
+.action{position:relative;z-index:1;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px 16px;color:var(--ink);cursor:pointer;text-align:center;font-family:inherit;box-shadow:0 10px 24px rgba(0,0,0,.08);transition:transform .22s,box-shadow .22s,border-color .22s}
+.action:hover{transform:translateY(-5px);border-color:var(--pink);box-shadow:0 16px 32px rgba(255,30,142,.18)}
+.action.primary{background:linear-gradient(135deg,#D6126F,#FF3D81);border-color:transparent;color:#fff}
+.action b{display:block;font-size:17px}
+.action small{display:block;font-size:13px;margin-top:4px;opacity:.85}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:80px;display:block}
+/* sections */
+.section{max-width:1100px;margin:0 auto;padding:54px 18px}
+.section h2,.how h2{font-size:28px;text-align:center;margin-bottom:6px;color:var(--ink)}
+.section h2:after,.how h2:after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--pink);margin:10px auto 0}
+.section .sub,.how .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:26px}
+.how{position:relative;background:var(--pink-soft);padding:36px 18px 120px}
+.how .inner{max-width:1100px;margin:0 auto}
+.grid{display:grid;gap:18px}
+@media(min-width:760px){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}}
+.step.canvas{aspect-ratio:4/5;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.08);transition:transform .25s,box-shadow .25s}
+.step.canvas:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(0,0,0,.12)}
+.faq.canvas{aspect-ratio:4/3;transition:transform .22s,border-color .22s}
+.faq.canvas:hover{transform:translateY(-4px);border-color:var(--pink)}
+/* reviews */
+.review{max-width:640px;margin:0 auto;background:#fff;border:1.5px solid var(--line);border-radius:22px;border-top:6px solid var(--pink);padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.review .canvas{aspect-ratio:4/3;border-radius:14px}
+.review .canvas img{object-fit:contain;background:#fff}
+.rfoot{display:flex;align-items:center;justify-content:center;padding-top:14px;gap:10px}
+.rctl{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800}
+.rctl button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;transition:transform .2s,background .2s}
+.rctl button:hover{background:var(--pink);transform:translateY(-2px)}
+.rfoot.hide{display:none}
+/* tool pages */
+.tool{max-width:540px;margin:0 auto;padding:28px 16px 64px}
+.back{background:none;border:0;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px;font-family:inherit}
+.back:hover{color:var(--pink-dark)}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 34px rgba(0,0,0,.08);border-top:5px solid var(--pink)}
+.panel h2{font-size:24px;margin-bottom:4px}
+.panel .lead{font-size:14px;color:var(--muted);margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid #D4D4D8;background:#fff;color:var(--ink);font-size:16px;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px rgba(255,30,142,.15)}
+.field textarea{min-height:90px;resize:vertical}
+.row{display:grid;gap:12px}
+@media(min-width:480px){.row{grid-template-columns:1fr 1fr}}
+.btn{width:100%;background:linear-gradient(135deg,#D6126F,#FF3D81);color:#fff;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 10px 22px rgba(255,30,142,.25);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 28px rgba(255,30,142,.35)}
+.btn:disabled{opacity:.7;cursor:wait;transform:none}
+.result{display:none;margin-top:18px;background:#FAFAFA;border:1.5px solid var(--line);color:var(--ink);border-radius:16px;padding:18px}
+.result.show{display:block}
+.result .total{font-size:32px;font-weight:900;color:var(--pink-dark)}
+.result table{width:100%;font-size:14px;margin-top:8px;border-collapse:collapse}
+.result td{padding:5px 0;border-bottom:1px solid rgba(10,10,10,.1)}
+.result td:last-child{text-align:right;font-weight:700}
+.note{font-size:12px;color:rgba(10,10,10,.62);margin-top:10px}
+.err{display:none;color:#fff;background:var(--red);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+.err.show{display:block}
+.ok{display:none;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-left:6px solid var(--pink);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.ok.show{display:block}
+/* order form */
+.eyebrow{color:var(--pink-dark);font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;margin-bottom:4px}
+.panel h2 + form{margin-top:14px}
+.banner{background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;border-left:6px solid var(--pink)}
+.banner-label{font-size:10px;text-transform:uppercase;letter-spacing:.2em;opacity:.75}
+.banner-title{font-size:17px;font-weight:900}
+.hint{font-size:12px;color:rgba(10,10,10,.5);margin-top:5px}
+.upload-zone{border:2px dashed #D4D4D8;border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--pink);background:var(--pink-soft)}
+.upload-zone input{display:none}
+.upload-icon{font-size:26px;margin-bottom:6px}
+.upload-text{font-size:14px;font-weight:700}
+.upload-sub{font-size:12px;color:rgba(10,10,10,.5);margin-top:2px}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:12px}
+.preview-item{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1;border:1px solid var(--line)}
+.preview-item img{width:100%;height:100%;object-fit:cover;display:block}
+.preview-remove{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(10,10,10,.75);color:#fff;border:0;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#fileSlots{display:none}
+.success-screen{display:none;text-align:center;padding:26px 8px 10px}
+.success-screen.show{display:block}
+.success-icon{width:56px;height:56px;background:var(--pink);border-radius:50%;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.success-screen h3{font-size:20px;margin-bottom:8px}
+.success-screen p{color:var(--muted);font-size:14px}
+/* freight calculator */
+.eyebrow.center{text-align:center;letter-spacing:.2em}
+.calc-title{text-align:center;font-size:clamp(28px,7vw,36px);font-weight:900;line-height:1.1;margin:4px 0 18px;letter-spacing:-.01em}
+.weight-note{background:var(--pink-soft);border:1px solid rgba(255,30,142,.3);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.55;color:rgba(10,10,10,.8);margin-bottom:18px}
+.affix{position:relative}
+.affix .pre,.affix .post{position:absolute;top:50%;transform:translateY(-50%);color:rgba(10,10,10,.45);font-weight:600;font-size:15px;pointer-events:none}
+.affix .pre{left:13px}.affix .pre + input{padding-left:28px}
+.affix .post{right:14px;font-size:14px}.field .affix input:not(:last-child){padding-right:44px}
+.calc-btns{display:flex;gap:10px}
+.calc-btns .btn{flex:1}
+.btn-ghost{background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:14px;padding:0 20px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--pink);color:var(--pink-dark)}
+.calc-result{display:none;border-top:2px dashed #D4D4D8;margin-top:20px;padding-top:16px}
+.calc-result.show{display:block}
+.calc-result .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);padding:5px 0}
+.calc-result .line b{color:var(--ink)}
+.calc-result .line.total{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;align-items:baseline}
+.calc-result .line.total span{font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
+.calc-result .line.total b{font-size:24px;font-weight:900;color:var(--pink-dark)}
+.calc-err{color:var(--red);font-weight:600;font-size:14px;text-align:center}
+.rate-note{text-align:center;color:rgba(10,10,10,.5);font-size:12px;margin-top:14px}
+.footer-note{text-align:center;color:rgba(10,10,10,.5);font-size:12px;margin-top:16px}
+.footer-note a{color:var(--pink-dark)}
+.timeline{list-style:none;margin-top:6px}
+.timeline li{padding:6px 0 6px 22px;position:relative;font-size:14px;color:rgba(10,10,10,.55)}
+.timeline li:before{content:"";position:absolute;left:0;top:12px;width:10px;height:10px;border-radius:50%;background:#ccc}
+.timeline li.done{color:var(--ink);font-weight:700}
+.timeline li.done:before{background:var(--pink)}
+footer{background:var(--ink);border-top:4px solid var(--pink);text-align:center;padding:26px 18px;font-size:13px;color:rgba(255,255,255,.85)}
+footer a{color:#FF6FB5}
+/* scroll fade-in (only when JS is running) */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .grid .reveal:nth-child(2){transition-delay:.12s}.js .grid .reveal:nth-child(3){transition-delay:.24s}.js .grid .reveal:nth-child(4){transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.hero{padding:14px 12px 90px}.wave{height:56px}.brand{font-size:17px}.brand img{height:40px}.nav-btn{padding:8px 12px}}
+</style>
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <button class="brand" onclick="show('home')" aria-label="Island Bound Cargo home">
+      <img src="logo.jpg" alt="" onerror="this.style.display='none'">
+      <span>Island Bound Cargo</span>
+    </button>
+    <nav>
+      <button class="nav-btn" data-nav="calc" onclick="show('calc')">Estimate</button>
+      <button class="nav-btn" data-nav="order" onclick="show('order')">Order</button>
+      <button class="nav-btn" data-nav="track" onclick="show('track')">Track</button>
+      <a class="nav-btn contact" id="contactLink" href="mailto:islandboundcargo@outlook.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<main id="view-home" class="view active">
+  <section class="hero">
+    <div class="split">
+      <div class="canvas mascot"><img data-photo="mascot" alt="Island Bound Cargo mascot"></div>
+      <div class="canvas poster"><img data-photo="hero-photo" alt="Island Bound Cargo"></div>
+    </div>
+    <div class="actions">
+      <button class="action primary" onclick="show('calc')"><b>Get an estimate</b><small>See your shipping cost</small></button>
+      <button class="action" onclick="show('order')"><b>Place an order</b><small>Send us your request</small></button>
+      <button class="action" onclick="show('track')"><b>Track a package</b><small>Check your status</small></button>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFF0F7" d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,40 L1440,80 L0,80 Z"/></svg>
+  </section>
+
+  <section class="how">
+    <div class="inner reveal">
+      <h2>How it works</h2>
+      <p class="sub">Three steps from checkout to your door.</p>
+    </div>
+    <div class="inner"><div class="grid three">
+      <div class="step canvas reveal"><img data-photo="step1" alt="Step 1"></div>
+      <div class="step canvas reveal"><img data-photo="step2" alt="Step 2"></div>
+      <div class="step canvas reveal"><img data-photo="step3" alt="Step 3"></div>
+    </div></div>
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,40 L1440,80 L0,80 Z"/></svg>
+  </section>
+
+  <section class="section reveal">
+    <h2>Common questions</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="grid two">
+      <div class="faq canvas reveal"><img data-photo="commonq1" alt="Common question 1"></div>
+      <div class="faq canvas reveal"><img data-photo="commonq2" alt="Common question 2"></div>
+      <div class="faq canvas reveal"><img data-photo="commonq3" alt="Common question 3"></div>
+      <div class="faq canvas reveal"><img data-photo="commonq4" alt="Common question 4"></div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <h2>What customers say</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="review" aria-live="polite">
+      <div class="canvas" id="revCanvas"></div>
+      <div class="rfoot hide" id="revFoot">
+        <div class="rctl">
+          <button onclick="stepReview(-1)" aria-label="Previous review">&lsaquo;</button>
+          <span id="revCount"></span>
+          <button onclick="stepReview(1)" aria-label="Next review">&rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ESTIMATE -->
+<main id="view-calc" class="view">
+  <div class="tool">
+    <button class="back" onclick="show('home')">&larr; Back</button>
+    <div class="eyebrow center">&#9875; Miami &mdash; Barbados &#9992;</div>
+    <h2 class="calc-title">FREIGHT RATE<br>CALCULATOR</h2>
+    <div class="panel calc">
+      <div class="banner">
+        <div>
+          <div class="banner-label">Destination</div>
+          <div class="banner-title">BARBADOS</div>
+        </div>
+        <span style="font-size:24px" aria-hidden="true">&#128230;</span>
+      </div>
+      <div class="weight-note"><b>A note on weight:</b> Your estimate is based on the weight you enter, but the final weight is set by how the merchant packs your item (box size, padding, bundling with other items). Your actual fee reflects the weight verified at our warehouse upon arrival.</div>
+      <div class="field"><label for="cDesc">Item Description</label><input id="cDesc" type="text" placeholder="e.g. Box of clothing"></div>
+      <div class="field"><label for="cValue">Item Value (USD)</label>
+        <div class="affix"><span class="pre">$</span><input id="cValue" type="number" inputmode="decimal" placeholder="0.00"></div>
+        <div class="hint">For your records &mdash; not used in rate calculation</div>
+      </div>
+      <div class="field"><label for="cWeight">Weight (lb)</label>
+        <div class="affix"><input id="cWeight" type="number" inputmode="decimal" placeholder="0.0"><span class="post">lb</span></div>
+      </div>
+      <div class="calc-btns">
+        <button class="btn" onclick="calcEstimate()">Calculate</button>
+        <button class="btn-ghost" onclick="resetEstimate()">Reset</button>
+      </div>
+      <div class="calc-result" id="cResult"></div>
+    </div>
+    <p class="rate-note" id="cRateNote"></p>
+  </div>
+</main>
+
+<!-- ORDER -->
+<main id="view-order" class="view">
+  <div class="tool">
+    <button class="back" onclick="show('home')">&larr; Back</button>
+    <div class="panel">
+      <div class="eyebrow">&#9875; Island Bound Cargo</div>
+      <h2>Submit Your Documents</h2>
+      <form id="orderForm" method="POST" enctype="multipart/form-data">
+        <div class="banner">
+          <div>
+            <div class="banner-label">Customer Submission</div>
+            <div class="banner-title">Invoice &amp; Receipt Upload</div>
+          </div>
+          <span style="font-size:22px" aria-hidden="true">&#128230;</span>
+        </div>
+        <div class="field"><label for="oName">Full Name</label><input type="text" id="oName" name="Full name" required autocomplete="name" placeholder="As it appears on your shipment"></div>
+        <div class="field"><label for="oEmail">Email</label><input type="email" id="oEmail" name="Email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="oAddress">Local Address (Barbados)</label><input type="text" id="oAddress" name="Local address (Barbados)" required autocomplete="street-address" placeholder="Street, parish"></div>
+        <div class="field"><label for="oPhone">Telephone Number</label><input type="tel" id="oPhone" name="Telephone number" required autocomplete="tel" placeholder="(246) 000-0000"></div>
+        <div class="field"><label for="oTracking">Order Tracking Number</label><input type="text" id="oTracking" name="Order tracking number" required placeholder="e.g. IBC10234" style="text-transform:uppercase">
+          <div class="hint">Don't have one yet? Use the number from your shipping quote.</div>
+        </div>
+        <div class="field">
+          <label>Invoice / Receipt Photos</label>
+          <div class="upload-zone" id="uploadZone" role="button" tabindex="0">
+            <input type="file" id="fileInput" accept="image/*" multiple>
+            <div class="upload-icon" aria-hidden="true">&#129534;</div>
+            <div class="upload-text">Tap to upload photos</div>
+            <div class="upload-sub">JPG or PNG &middot; You can add multiple</div>
+          </div>
+          <div class="preview-grid" id="previewGrid"></div>
+          <div class="err" id="fileError" role="alert">Please upload at least one invoice or receipt photo.</div>
+        </div>
+        <input type="hidden" name="_subject" id="oSubject" value="New order submission">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" id="oNext" value="">
+        <input type="hidden" name="_replyto" id="oReplyTo" value="">
+        <div id="fileSlots"></div>
+        <button type="submit" class="btn" id="oSubmit">Submit to Island Bound Cargo</button>
+      </form>
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">&#10003;</div>
+        <h3>Submission Received</h3>
+        <p>Thank you! Island Bound Cargo has received your information and documents. We'll be in touch if anything else is needed.</p>
+      </div>
+      <div class="footer-note">Questions? <a href="mailto:islandboundcargo@outlook.com">islandboundcargo@outlook.com</a> &middot; @ibcbarbados</div>
+    </div>
+  </div>
+</main>
+
+<!-- TRACK -->
+<main id="view-track" class="view">
+  <div class="tool">
+    <button class="back" onclick="show('home')">&larr; Back</button>
+    <div class="panel">
+      <h2>Track a package</h2>
+      <p class="lead">Enter your tracking number.</p>
+      <div class="field"><label for="tNum">Tracking number</label><input id="tNum" placeholder="e.g. IBC1001" autocapitalize="characters"></div>
+      <button class="btn" id="tBtn" onclick="trackPkg()">Track</button>
+      <div class="err" id="tErr" role="alert"></div>
+      <div class="result" id="tResult"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div>&copy; <span id="yr"></span> Island Bound Cargo. Miami to Barbados.</div>
+</footer>
+
+<script>
+/* ================= EDIT THIS SECTION TO UPDATE YOUR SITE ================= */
+
+/* Email the Contact button opens, and where order form submissions go (FormSubmit). */
+var CONTACT_EMAIL = "islandboundcargo@outlook.com";
+var FORMSUBMIT_TARGET = "islandboundcargo@outlook.com";
+
+/* WEBSITE PHOTOS
+   Upload your photos next to this file (index.html) on your website host,
+   using exactly these names (.jpg, .jpeg, .png or .webp all work):
+
+     mascot.jpg          your mascot (left half of the top of the home page)
+     hero-photo.jpg      your background photo (right half)
+     step1.jpg ... step3.jpg      the 3 "How it works" boxes
+     commonq1.jpg ... commonq4.jpg  the 4 "Common questions" boxes
+     test1.jpg ... test8.jpg        up to 8 "What customers say" reviews
+
+   To change a photo, upload a new one with the same name. A box with no photo
+   stays blank. Reviews only show the ones you have uploaded. */
+var PHOTO_FOLDER = "";
+var REVIEW_SLOTS = 8;
+
+/* Package tracking sheet (SheetDB). The Track page looks packages up here.
+   Anyone who views the page source can read this sheet, so keep customer
+   names and phone numbers OUT of it. */
+var SHEET_URL = "https://sheetdb.io/api/v1/2w9v4gucma20n";
+
+/* Freight rate calculator (all amounts in BDS) */
+var RATE_PER_LB = 10;
+var PROCESSING_FEE = 10;
+
+/* Tracking stages, in order. The CurrentStage cell in your sheet should match one of these. */
+var STEPS = ["Order received", "Purchased", "Arrived in Miami", "Shipped", "Arrived in Barbados", "Ready for pickup"];
+/* ========================================================================== */
+
+function $(id){ return document.getElementById(id); }
+function money(n){ return "$" + n.toFixed(2); }
+function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+
+function show(name){
+  var views = document.querySelectorAll(".view");
+  for (var i=0;i<views.length;i++) views[i].classList.remove("active");
+  $("view-"+name).classList.add("active");
+  var navs = document.querySelectorAll(".nav-btn");
+  for (var j=0;j<navs.length;j++) navs[j].classList.toggle("active", navs[j].getAttribute("data-nav")===name);
+  window.scrollTo(0,0);
+}
+
+$("contactLink").href = "mailto:" + CONTACT_EMAIL;
+
+/* Photos: tries each file type in turn; the box stays blank if none is found */
+var EXTS = ["jpg","jpeg","png","webp","JPG","JPEG","PNG","WEBP"];
+function loadPhoto(img, name, onOk, onFail){
+  var k = 0;
+  img.onload = function(){ if (onOk) onOk(img); };
+  img.onerror = function(){
+    k++;
+    if (k < EXTS.length) img.src = PHOTO_FOLDER + name + "." + EXTS[k];
+    else { img.removeAttribute("src"); img.style.display = "none"; if (onFail) onFail(); }
+  };
+  img.src = PHOTO_FOLDER + name + "." + EXTS[0];
+}
+(function(){
+  var imgs = document.querySelectorAll("img[data-photo]");
+  for (var i=0;i<imgs.length;i++) loadPhoto(imgs[i], imgs[i].getAttribute("data-photo"));
+})();
+
+/* Reviews: up to 8 photos, shows only the ones uploaded */
+var revFound = [], rIdx = 0;
+function drawReview(){
+  var box = $("revCanvas");
+  box.innerHTML = "";
+  var list = revFound.filter(Boolean);
+  if (!list.length){ $("revFoot").classList.add("hide"); return; }
+  if (rIdx >= list.length) rIdx = 0;
+  box.appendChild(list[rIdx]);
+  $("revCount").textContent = (rIdx+1) + " / " + list.length;
+  $("revFoot").classList.toggle("hide", list.length < 2);
+}
+function stepReview(d){
+  var n = revFound.filter(Boolean).length;
+  if (!n) return;
+  rIdx = (rIdx + d + n) % n; drawReview();
+}
+(function(){
+  for (var i=1;i<=REVIEW_SLOTS;i++) (function(slot){
+    var img = new Image();
+    img.alt = "Customer review " + slot;
+    loadPhoto(img, "test" + slot, function(){ revFound[slot] = img; drawReview(); });
+  })(i);
+})();
+
+/* Freight rate calculator */
+$("cRateNote").textContent = "Rate: $" + RATE_PER_LB + " BDS per lb + $" + PROCESSING_FEE + " BDS processing per package";
+function calcEstimate(){
+  var w = parseFloat($("cWeight").value), box = $("cResult");
+  if (!w || w <= 0){
+    box.innerHTML = '<p class="calc-err">Enter a valid weight to calculate your rate.</p>';
+    box.classList.add("show"); return;
+  }
+  var ship = w * RATE_PER_LB;
+  var total = ship + PROCESSING_FEE;
+  var html = '<div class="line"><span>Shipping (' + w.toFixed(2) + ' lb &times; $' + RATE_PER_LB.toFixed(2) + ')</span><b>$' + ship.toFixed(2) + ' BDS</b></div>' +
+    '<div class="line"><span>Processing fee</span><b>$' + PROCESSING_FEE.toFixed(2) + ' BDS</b></div>';
+  html += '<div class="line total"><span>Total</span><b>$' + total.toFixed(2) + ' BDS</b></div>';
+  box.innerHTML = html; box.classList.add("show");
+}
+function resetEstimate(){
+  $("cDesc").value = ""; $("cValue").value = ""; $("cWeight").value = "";
+  $("cResult").classList.remove("show"); $("cResult").innerHTML = "";
+}
+
+/* Order: sends every field plus the invoice/receipt photos to your email through FormSubmit */
+(function(){
+  var form = $("orderForm"), zone = $("uploadZone"), input = $("fileInput"),
+      grid = $("previewGrid"), fileErr = $("fileError"), btn = $("oSubmit");
+  var files = [];
+  form.action = "https://formsubmit.co/" + FORMSUBMIT_TARGET;
+
+  zone.addEventListener("click", function(){ input.click(); });
+  zone.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); input.click(); } });
+  zone.addEventListener("dragover", function(e){ e.preventDefault(); zone.classList.add("drag"); });
+  zone.addEventListener("dragleave", function(){ zone.classList.remove("drag"); });
+  zone.addEventListener("drop", function(e){ e.preventDefault(); zone.classList.remove("drag"); addFiles(e.dataTransfer.files); });
+  input.addEventListener("change", function(){ addFiles(input.files); input.value = ""; });
+
+  function addFiles(list){
+    for (var i=0;i<list.length;i++) if (list[i].type.indexOf("image/") === 0) files.push(list[i]);
+    render();
+  }
+  function render(){
+    grid.innerHTML = "";
+    files.forEach(function(f, idx){
+      var item = document.createElement("div"); item.className = "preview-item";
+      var img = document.createElement("img"); img.src = URL.createObjectURL(f); img.alt = "";
+      var rm = document.createElement("button"); rm.type = "button"; rm.className = "preview-remove";
+      rm.setAttribute("aria-label", "Remove photo"); rm.innerHTML = "&times;";
+      rm.onclick = function(e){ e.stopPropagation(); files.splice(idx, 1); render(); };
+      item.appendChild(img); item.appendChild(rm); grid.appendChild(item);
+    });
+    if (files.length) fileErr.classList.remove("show");
+  }
+
+  /* Phone photos are large, so each one is resized before sending to stay
+     inside FormSubmit's attachment limit. The receipt stays readable. */
+  function shrink(file){
+    return new Promise(function(resolve){
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var max = 1800, s = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function(b){
+          URL.revokeObjectURL(url);
+          if (!b) return resolve(file);
+          resolve(new File([b], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }));
+        }, "image/jpeg", 0.8);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!files.length){
+      fileErr.classList.add("show");
+      fileErr.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Submitting...";
+    var trk = $("oTracking"); trk.value = trk.value.trim().toUpperCase();
+    $("oSubject").value = "New order submission from " + $("oName").value.trim() + " (" + trk.value + ")";
+    $("oReplyTo").value = $("oEmail").value.trim();
+    $("oNext").value = location.href.split("#")[0] + "#order-sent";
+
+    Promise.all(files.map(shrink)).then(function(ready){
+      var slots = $("fileSlots"); slots.innerHTML = "";
+      ready.forEach(function(f, i){
+        var inp = document.createElement("input");
+        inp.type = "file"; inp.name = "attachment" + (i ? "_" + (i + 1) : "");
+        var dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files;
+        slots.appendChild(inp);
+      });
+      form.submit();
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = "Submit to Island Bound Cargo";
+      alert("Something went wrong submitting your documents. Please try again or contact us directly.");
+    });
+  });
+
+  /* Back from FormSubmit: show the confirmation */
+  if (location.hash === "#order-sent"){
+    form.style.display = "none";
+    $("successScreen").classList.add("show");
+  }
+})();
+
+/* Track: looks the package up in the tracking sheet through SheetDB */
+function trackPkg(){
+  var num = $("tNum").value.trim();
+  var err = $("tErr"), box = $("tResult"), btn = $("tBtn");
+  err.classList.remove("show"); box.classList.remove("show");
+  if (!/^[A-Za-z0-9-]{3,30}$/.test(num)){
+    err.textContent = "Enter a valid tracking number (letters, numbers and dashes only).";
+    err.classList.add("show"); return;
+  }
+  btn.disabled = true; btn.textContent = "Searching...";
+  fetch(SHEET_URL + "/search?casesensitive=false&TrackingNumber=" + encodeURIComponent(num), { headers: { "Accept": "application/json" } })
+  .then(function(r){ return r.json(); })
+  .then(function(rows){
+    btn.disabled = false; btn.textContent = "Track";
+    if (!Array.isArray(rows)) throw new Error("bad response");
+    if (!rows.length){
+      err.textContent = "We could not find that tracking number. Check it and try again, or contact us.";
+      err.classList.add("show"); return;
+    }
+    var p = rows[0], stage = String(p.CurrentStage || "").trim(), idx = -1;
+    for (var i = 0; i < STEPS.length; i++) if (STEPS[i].toLowerCase() === stage.toLowerCase()) idx = i;
+    var html = '<b>' + esc(num.toUpperCase()) + '</b>';
+    if (p.itemDescription) html += '<div class="note" style="margin:2px 0 8px">' + esc(p.itemDescription) + '</div>';
+    html += '<div style="margin:8px 0"><b>Current status:</b> ' + esc(stage || "Pending") + (p.StageDate ? ' <span class="note">(' + esc(p.StageDate) + ')</span>' : '') + '</div>';
+    if (p.stageNote) html += '<div style="font-size:14px;margin-bottom:8px">' + esc(p.stageNote) + '</div>';
+    if (idx >= 0){
+      html += '<ul class="timeline">';
+      for (var j = 0; j < STEPS.length; j++) html += '<li class="' + (j <= idx ? 'done' : '') + '">' + esc(STEPS[j]) + '</li>';
+      html += '</ul>';
+    }
+    if (p.History) html += '<div class="note" style="margin-top:10px;white-space:pre-line">' + esc(p.History) + '</div>';
+    box.innerHTML = html; box.classList.add("show");
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "Track";
+    err.textContent = "We could not check right now. Please try again in a moment.";
+    err.classList.add("show");
+  });
+}
+
+/* Fade sections in as they scroll into view */
+(function(){
+  var els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)){ for (var i=0;i<els.length;i++) els[i].classList.add("in"); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  for (var j=0;j<els.length;j++) io.observe(els[j]);
+})();
+
+$("yr").textContent = new Date().getFullYear();
+show(location.hash === "#order-sent" ? "order" : "home");
+</script>
+</body>
+</html>
